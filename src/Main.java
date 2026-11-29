@@ -20,7 +20,8 @@ public class Main {
             IO.println("2. View Match History");
             IO.println("3. View Overall Statistics");
             IO.println("4. Analyze Performance Patterns");
-            IO.println("5. Exit");
+            IO.println("5. Generate Performance Report");
+            IO.println("6. Exit");
 
             IO.println("\nEnter your choice:");
             String choice = IO.readln();
@@ -52,11 +53,21 @@ public class Main {
                 analyzer.analyzePatterns(savedMatches);
 
             } else if (choice.equals("5")) {
+                MatchFileManager fileManager = new MatchFileManager();
+
+                ArrayList<Match> savedMatches = fileManager.loadMatches();
+
+                PerformanceReport report = new PerformanceReport();
+
+                report.generateReport(savedMatches);
+
+            } else if (choice.equals("6")) {
+
                 IO.println("Thank you for using Match Pattern Detective!");
                 running = false;
 
             } else {
-                IO.println("Invalid choice. Please enter a number from 1 to 5.");
+                IO.println("Invalid choice. Please enter a number from 1 to 6.");
             }
         }
     }
