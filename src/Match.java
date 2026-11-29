@@ -35,4 +35,55 @@ public class Match {
     public ArrayList<Rally> getRallies() {
         return rallies;
     }
+
+    public int getRalliesWon() {
+
+        int count = 0;
+
+        for (int i = 0; i < rallies.size(); i++) {
+
+            if (rallies.get(i).isWon()) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public int getRalliesLost() {
+
+        int count = 0;
+
+        for (int i = 0; i < rallies.size(); i++) {
+
+            if (!rallies.get(i).isWon()) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public int getUnforcedErrors() {
+
+        int count = 0;
+
+        for (int i = 0; i < rallies.size(); i++) {
+
+            if (rallies.get(i).isUnforcedError()) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public double getRallyWinPercentage() {
+
+        if (rallies.size() == 0) {
+            return 0;
+        }
+
+        return (double) getRalliesWon() / rallies.size() * 100;
+    }
 }

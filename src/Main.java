@@ -1,4 +1,3 @@
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -182,6 +181,11 @@ public class Main {
         }
 
         IO.println("Total Rallies Recorded: " + match.getRallies().size());
+        IO.println("Rallies Won: " + match.getRalliesWon());
+        IO.println("Rallies Lost: " + match.getRalliesLost());
+        IO.println("Unforced Errors: " + match.getUnforcedErrors());
+        IO.println("Rally Win Percentage: "
+                + String.format("%.2f", match.getRallyWinPercentage()) + "%");
 
         // Display individual rally details
         IO.println("\n================================");
