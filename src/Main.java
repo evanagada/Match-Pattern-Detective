@@ -294,6 +294,7 @@ public class Main {
 
             IO.println("Total Matches Recorded: " + savedMatches.size());
 
+            // Display all saved matches
             for (int i = 0; i < savedMatches.size(); i++) {
 
                 Match match = savedMatches.get(i);
@@ -318,10 +319,88 @@ public class Main {
                         + String.format("%.2f",
                         match.getRallyWinPercentage()) + "%");
             }
+
+            // Select a match to view its rallies
+            IO.println("\nEnter the match number to view its details.");
+            IO.println("Enter 0 to return to the main menu.");
+
+            int selection = -1;
+
+            while (selection < 0 || selection > savedMatches.size()) {
+
+                try {
+                    selection = Integer.parseInt(IO.readln());
+
+                    if (selection < 0 || selection > savedMatches.size()) {
+                        IO.println("Invalid selection. Please enter a valid match number:");
+                    }
+
+                } catch (NumberFormatException e) {
+                    IO.println("Invalid input. Please enter a whole number:");
+                }
+            }
+
+            if (selection > 0) {
+
+                Match selectedMatch = savedMatches.get(selection - 1);
+
+                displayMatchDetails(selectedMatch, formatter);
+            }
         }
 
         IO.println("\n==================================");
         IO.println("       END OF MATCH HISTORY");
+        IO.println("==================================");
+    }
+
+    // Display detailed information about a selected match
+    void displayMatchDetails(Match match, DateTimeFormatter formatter) {
+
+        IO.println("\n==================================");
+        IO.println("        SELECTED MATCH DETAILS");
+        IO.println("==================================");
+
+        IO.println("Opponent: " + match.getOpponent());
+        IO.println("Date: " + match.getMatchDate().format(formatter));
+
+        if (match.isWon()) {
+            IO.println("Match Outcome: Won");
+        } else {
+            IO.println("Match Outcome: Lost");
+        }
+
+        IO.println("\nTotal Rallies: " + match.getRallies().size());
+        IO.println("Rallies Won: " + match.getRalliesWon());
+        IO.println("Rallies Lost: " + match.getRalliesLost());
+        IO.println("Unforced Errors: " + match.getUnforcedErrors());
+
+        IO.println("\n----------------------------------");
+        IO.println("       INDIVIDUAL RALLY DETAILS");
+        IO.println("----------------------------------");
+
+        for (int i = 0; i < match.getRallies().size(); i++) {
+
+            Rally rally = match.getRallies().get(i);
+
+            IO.println("\nRally Number: " + rally.getRallyNumber());
+            IO.println("Shot Type: " + rally.getShotType());
+            IO.println("Court Area: " + rally.getCourtArea());
+
+            if (rally.isWon()) {
+                IO.println("Rally Outcome: Won");
+            } else {
+                IO.println("Rally Outcome: Lost");
+            }
+
+            if (rally.isUnforcedError()) {
+                IO.println("Unforced Error: Yes");
+            } else {
+                IO.println("Unforced Error: No");
+            }
+        }
+
+        IO.println("\n==================================");
+        IO.println("       END OF MATCH DETAILS");
         IO.println("==================================");
     }
 }
