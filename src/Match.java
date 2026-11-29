@@ -25,4 +25,3 @@ public class Match {
         return won;
     }
 }
-
