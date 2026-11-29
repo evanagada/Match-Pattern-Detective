@@ -56,6 +56,7 @@ public class Main {
 
         // Create match
         Match match = new Match(opponent, matchDate, won);
+        MatchFileManager fileManager = new MatchFileManager();
 
         IO.println("\nMatch successfully recorded!");
 
@@ -165,6 +166,8 @@ public class Main {
 
             match.addRally(rally);
         }
+
+        fileManager.saveMatch(match);
 
         // Display match summary
         IO.println("\n================================");
