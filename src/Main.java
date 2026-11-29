@@ -1,6 +1,7 @@
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 public class Main {
 
@@ -14,12 +15,37 @@ public class Main {
         IO.println("Enter opponent name:");
         String opponent = IO.readln();
 
-        IO.println("Enter match date (DD-MM-YYYY):");
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-        LocalDate matchDate = LocalDate.parse(IO.readln(), formatter);
+        while (opponent.isBlank()) {
+            IO.println("Invalid name. Please enter an opponent name:");
+            opponent = IO.readln();
+        }
 
+        // Validate match date
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        LocalDate matchDate = null;
+
+        IO.println("Enter match date (DD-MM-YYYY):");
+
+        while (matchDate == null) {
+            String dateInput = IO.readln();
+
+            try {
+                matchDate = LocalDate.parse(dateInput, formatter);
+            } catch (DateTimeParseException e) {
+                IO.println("Invalid date. Please enter the date in DD-MM-YYYY format:");
+            }
+        }
+
+        // Validate match outcome
         IO.println("Did you win the match? (yes/no)");
         String result = IO.readln();
+
+        while (!result.equalsIgnoreCase("yes")
+                && !result.equalsIgnoreCase("no")) {
+
+            IO.println("Invalid input. Please enter yes or no:");
+            result = IO.readln();
+        }
 
         boolean won;
 
@@ -34,22 +60,68 @@ public class Main {
 
         IO.println("\nMatch successfully recorded!");
 
-        // Enter rally details
+        // Validate number of rallies
         IO.println("How many rallies would you like to record?");
-        int numberOfRallies = Integer.parseInt(IO.readln());
+        int numberOfRallies = 0;
 
+        while (numberOfRallies <= 0) {
+
+            try {
+                numberOfRallies = Integer.parseInt(IO.readln());
+
+                if (numberOfRallies <= 0) {
+                    IO.println("Invalid number. Please enter a positive number:");
+                }
+
+            } catch (NumberFormatException e) {
+                IO.println("Invalid input. Please enter a whole number:");
+            }
+        }
+
+        // Enter rally details
         for (int i = 1; i <= numberOfRallies; i++) {
 
             IO.println("\nRally " + i);
 
-            IO.println("Enter shot type:");
+            // Validate shot type
+            IO.println("Enter shot type (Drive, Drop, Boast, Lob, Volley, Cross-court, Kill):");
             String shotType = IO.readln();
 
-            IO.println("Enter court area:");
+            while (!shotType.equalsIgnoreCase("Drive")
+                    && !shotType.equalsIgnoreCase("Drop")
+                    && !shotType.equalsIgnoreCase("Boast")
+                    && !shotType.equalsIgnoreCase("Lob")
+                    && !shotType.equalsIgnoreCase("Volley")
+                    && !shotType.equalsIgnoreCase("Cross-court")
+                    && !shotType.equalsIgnoreCase("Kill")) {
+
+                IO.println("Invalid shot type. Please enter Drive, Drop, Boast, Lob, Volley, Cross-court, or Kill:");
+                shotType = IO.readln();
+            }
+
+            // Validate court area
+            IO.println("Enter court area (Front Left, Front Right, Back Left, Back Right):");
             String courtArea = IO.readln();
 
+            while (!courtArea.equalsIgnoreCase("Front Left")
+                    && !courtArea.equalsIgnoreCase("Front Right")
+                    && !courtArea.equalsIgnoreCase("Back Left")
+                    && !courtArea.equalsIgnoreCase("Back Right")) {
+
+                IO.println("Invalid court area. Please enter Front Left, Front Right, Back Left, or Back Right:");
+                courtArea = IO.readln();
+            }
+
+            // Validate rally outcome
             IO.println("Did you win this rally? (yes/no)");
             String rallyResult = IO.readln();
+
+            while (!rallyResult.equalsIgnoreCase("yes")
+                    && !rallyResult.equalsIgnoreCase("no")) {
+
+                IO.println("Invalid input. Please enter yes or no:");
+                rallyResult = IO.readln();
+            }
 
             boolean rallyWon;
 
@@ -59,13 +131,22 @@ public class Main {
                 rallyWon = false;
             }
 
+            // Ask about unforced errors only if the rally was lost
             boolean unforcedError;
 
             if (rallyWon) {
                 unforcedError = false;
             } else {
+
                 IO.println("Was this an unforced error? (yes/no)");
                 String errorResult = IO.readln();
+
+                while (!errorResult.equalsIgnoreCase("yes")
+                        && !errorResult.equalsIgnoreCase("no")) {
+
+                    IO.println("Invalid input. Please enter yes or no:");
+                    errorResult = IO.readln();
+                }
 
                 if (errorResult.equalsIgnoreCase("yes")) {
                     unforcedError = true;
