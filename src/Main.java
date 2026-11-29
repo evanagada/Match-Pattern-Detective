@@ -2,6 +2,7 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 
 public class Main {
 
@@ -28,7 +29,7 @@ public class Main {
                 recordMatch();
 
             } else if (choice.equals("2")) {
-                IO.println("Match History feature coming soon.");
+                viewMatchHistory();
 
             } else if (choice.equals("3")) {
                 IO.println("Overall Statistics feature coming soon.");
@@ -269,5 +270,58 @@ public class Main {
         IO.println("\n================================");
         IO.println("       END OF MATCH REPORT");
         IO.println("================================");
+    }
+
+    // Display previously recorded matches
+    void viewMatchHistory() {
+
+        MatchFileManager fileManager = new MatchFileManager();
+
+        ArrayList<Match> savedMatches = fileManager.loadMatches();
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+        IO.println("\n==================================");
+        IO.println("           MATCH HISTORY");
+        IO.println("==================================");
+
+        if (savedMatches.size() == 0) {
+
+            IO.println("No matches have been recorded yet.");
+
+        } else {
+
+            IO.println("Total Matches Recorded: " + savedMatches.size());
+
+            for (int i = 0; i < savedMatches.size(); i++) {
+
+                Match match = savedMatches.get(i);
+
+                IO.println("\n----------------------------------");
+                IO.println("Match Number: " + (i + 1));
+                IO.println("Opponent: " + match.getOpponent());
+                IO.println("Date: " + match.getMatchDate().format(formatter));
+
+                if (match.isWon()) {
+                    IO.println("Match Outcome: Won");
+                } else {
+                    IO.println("Match Outcome: Lost");
+                }
+
+                IO.println("Total Rallies: " + match.getRallies().size());
+                IO.println("Rallies Won: " + match.getRalliesWon());
+                IO.println("Rallies Lost: " + match.getRalliesLost());
+                IO.println("Unforced Errors: " + match.getUnforcedErrors());
+
+                IO.println("Rally Win Percentage: "
+                        + String.format("%.2f",
+                        match.getRallyWinPercentage()) + "%");
+            }
+        }
+
+        IO.println("\n==================================");
+        IO.println("       END OF MATCH HISTORY");
+        IO.println("==================================");
     }
 }
