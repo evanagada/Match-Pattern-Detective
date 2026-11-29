@@ -1,3 +1,4 @@
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -6,8 +7,50 @@ public class Main {
 
     void main() {
 
-        IO.println("==================================");
-        IO.println("     MATCH PATTERN DETECTIVE");
+        boolean running = true;
+
+        while (running) {
+
+            IO.println("\n==================================");
+            IO.println("     MATCH PATTERN DETECTIVE");
+            IO.println("==================================");
+
+            IO.println("1. Record a New Match");
+            IO.println("2. View Match History");
+            IO.println("3. View Overall Statistics");
+            IO.println("4. Analyze Performance Patterns");
+            IO.println("5. Exit");
+
+            IO.println("\nEnter your choice:");
+            String choice = IO.readln();
+
+            if (choice.equals("1")) {
+                recordMatch();
+
+            } else if (choice.equals("2")) {
+                IO.println("Match History feature coming soon.");
+
+            } else if (choice.equals("3")) {
+                IO.println("Overall Statistics feature coming soon.");
+
+            } else if (choice.equals("4")) {
+                IO.println("Performance Analysis feature coming soon.");
+
+            } else if (choice.equals("5")) {
+                IO.println("Thank you for using Match Pattern Detective!");
+                running = false;
+
+            } else {
+                IO.println("Invalid choice. Please enter a number from 1 to 5.");
+            }
+        }
+    }
+
+    // Record a new match
+    void recordMatch() {
+
+        IO.println("\n==================================");
+        IO.println("        RECORD A NEW MATCH");
         IO.println("==================================");
 
         // Enter match details
@@ -20,16 +63,20 @@ public class Main {
         }
 
         // Validate match date
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
         LocalDate matchDate = null;
 
         IO.println("Enter match date (DD-MM-YYYY):");
 
         while (matchDate == null) {
+
             String dateInput = IO.readln();
 
             try {
                 matchDate = LocalDate.parse(dateInput, formatter);
+
             } catch (DateTimeParseException e) {
                 IO.println("Invalid date. Please enter the date in DD-MM-YYYY format:");
             }
@@ -136,6 +183,7 @@ public class Main {
 
             if (rallyWon) {
                 unforcedError = false;
+
             } else {
 
                 IO.println("Was this an unforced error? (yes/no)");
@@ -167,6 +215,7 @@ public class Main {
             match.addRally(rally);
         }
 
+        // Save match
         fileManager.saveMatch(match);
 
         // Display match summary
@@ -187,6 +236,7 @@ public class Main {
         IO.println("Rallies Won: " + match.getRalliesWon());
         IO.println("Rallies Lost: " + match.getRalliesLost());
         IO.println("Unforced Errors: " + match.getUnforcedErrors());
+
         IO.println("Rally Win Percentage: "
                 + String.format("%.2f", match.getRallyWinPercentage()) + "%");
 
