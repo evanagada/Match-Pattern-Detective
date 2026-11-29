@@ -42,7 +42,14 @@ public class Main {
                 analyzer.displayOverallStatistics(savedMatches);
 
             } else if (choice.equals("4")) {
-                IO.println("Performance Analysis feature coming soon.");
+
+                MatchFileManager fileManager = new MatchFileManager();
+
+                ArrayList<Match> savedMatches = fileManager.loadMatches();
+
+                PatternAnalyzer analyzer = new PatternAnalyzer();
+
+                analyzer.analyzePatterns(savedMatches);
 
             } else if (choice.equals("5")) {
                 IO.println("Thank you for using Match Pattern Detective!");
