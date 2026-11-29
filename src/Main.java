@@ -32,7 +32,14 @@ public class Main {
                 viewMatchHistory();
 
             } else if (choice.equals("3")) {
-                IO.println("Overall Statistics feature coming soon.");
+
+                MatchFileManager fileManager = new MatchFileManager();
+
+                ArrayList<Match> savedMatches = fileManager.loadMatches();
+
+                PerformanceAnalyzer analyzer = new PerformanceAnalyzer();
+
+                analyzer.displayOverallStatistics(savedMatches);
 
             } else if (choice.equals("4")) {
                 IO.println("Performance Analysis feature coming soon.");
