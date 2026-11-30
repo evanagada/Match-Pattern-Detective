@@ -27,9 +27,11 @@ public class PatternAnalyzer {
                     "Back Left", "Back Right"
             };
 
+            int[] shotTotals = new int[shotTypes.length];
             int[] shotLosses = new int[shotTypes.length];
             int[] shotErrors = new int[shotTypes.length];
 
+            int[] areaTotals = new int[courtAreas.length];
             int[] areaLosses = new int[courtAreas.length];
             int[] areaErrors = new int[courtAreas.length];
 
@@ -50,6 +52,8 @@ public class PatternAnalyzer {
 
                         if (rally.getShotType().equalsIgnoreCase(shotTypes[k])) {
 
+                            shotTotals[k]++;
+
                             if (!rally.isWon()) {
                                 shotLosses[k]++;
                                 totalLostRallies++;
@@ -67,6 +71,8 @@ public class PatternAnalyzer {
 
                         if (rally.getCourtArea().equalsIgnoreCase(courtAreas[k])) {
 
+                            areaTotals[k]++;
+
                             if (!rally.isWon()) {
                                 areaLosses[k]++;
                             }
@@ -82,36 +88,76 @@ public class PatternAnalyzer {
             // Display shot type analysis
             IO.println("\n---------- SHOT TYPE ANALYSIS ----------");
 
-            int highestShotLosses = 0;
+            double highestShotLossPercentage = 0;
             String weakestShot = "None";
+
+            int highestShotErrors = 0;
+            String shotWithMostErrors = "None";
 
             for (int i = 0; i < shotTypes.length; i++) {
 
-                IO.println(shotTypes[i] + " - Lost Rallies: "
-                        + shotLosses[i]
-                        + ", Unforced Errors: " + shotErrors[i]);
+                double lossPercentage = 0;
 
-                if (shotLosses[i] > highestShotLosses) {
-                    highestShotLosses = shotLosses[i];
+                if (shotTotals[i] > 0) {
+                    lossPercentage =
+                            (double) shotLosses[i] / shotTotals[i] * 100;
+                }
+
+                IO.println("\n" + shotTypes[i]);
+                IO.println("Total Rallies: " + shotTotals[i]);
+                IO.println("Lost Rallies: " + shotLosses[i]);
+                IO.println("Rally Loss Percentage: "
+                        + String.format("%.2f", lossPercentage) + "%");
+                IO.println("Unforced Errors: " + shotErrors[i]);
+
+                if (shotTotals[i] > 0
+                        && lossPercentage > highestShotLossPercentage) {
+
+                    highestShotLossPercentage = lossPercentage;
                     weakestShot = shotTypes[i];
+                }
+
+                if (shotErrors[i] > highestShotErrors) {
+                    highestShotErrors = shotErrors[i];
+                    shotWithMostErrors = shotTypes[i];
                 }
             }
 
             // Display court area analysis
             IO.println("\n---------- COURT AREA ANALYSIS ----------");
 
-            int highestAreaLosses = 0;
+            double highestAreaLossPercentage = 0;
             String weakestArea = "None";
+
+            int highestAreaErrors = 0;
+            String areaWithMostErrors = "None";
 
             for (int i = 0; i < courtAreas.length; i++) {
 
-                IO.println(courtAreas[i] + " - Lost Rallies: "
-                        + areaLosses[i]
-                        + ", Unforced Errors: " + areaErrors[i]);
+                double lossPercentage = 0;
 
-                if (areaLosses[i] > highestAreaLosses) {
-                    highestAreaLosses = areaLosses[i];
+                if (areaTotals[i] > 0) {
+                    lossPercentage =
+                            (double) areaLosses[i] / areaTotals[i] * 100;
+                }
+
+                IO.println("\n" + courtAreas[i]);
+                IO.println("Total Rallies: " + areaTotals[i]);
+                IO.println("Lost Rallies: " + areaLosses[i]);
+                IO.println("Rally Loss Percentage: "
+                        + String.format("%.2f", lossPercentage) + "%");
+                IO.println("Unforced Errors: " + areaErrors[i]);
+
+                if (areaTotals[i] > 0
+                        && lossPercentage > highestAreaLossPercentage) {
+
+                    highestAreaLossPercentage = lossPercentage;
                     weakestArea = courtAreas[i];
+                }
+
+                if (areaErrors[i] > highestAreaErrors) {
+                    highestAreaErrors = areaErrors[i];
+                    areaWithMostErrors = courtAreas[i];
                 }
             }
 
@@ -122,17 +168,31 @@ public class PatternAnalyzer {
             IO.println("Total Unforced Errors: " + totalUnforcedErrors);
 
             if (totalLostRallies > 0) {
-                IO.println("Shot Type with Most Lost Rallies: "
-                        + weakestShot + " (" + highestShotLosses + ")");
-                IO.println("Court Area with Most Lost Rallies: "
-                        + weakestArea + " (" + highestAreaLosses + ")");
+
+                IO.println("Shot Type with Highest Rally Loss Percentage: "
+                        + weakestShot + " ("
+                        + String.format("%.2f", highestShotLossPercentage)
+                        + "%)");
+
+                IO.println("Court Area with Highest Rally Loss Percentage: "
+                        + weakestArea + " ("
+                        + String.format("%.2f", highestAreaLossPercentage)
+                        + "%)");
+
             } else {
                 IO.println("No lost rallies were recorded.");
             }
 
             if (totalUnforcedErrors > 0) {
-                IO.println("Unforced errors were recorded across "
-                        + "different shot types and court areas.");
+
+                IO.println("Shot Type with Most Unforced Errors: "
+                        + shotWithMostErrors + " ("
+                        + highestShotErrors + ")");
+
+                IO.println("Court Area with Most Unforced Errors: "
+                        + areaWithMostErrors + " ("
+                        + highestAreaErrors + ")");
+
             } else {
                 IO.println("No unforced errors were recorded.");
             }
@@ -143,4 +203,3 @@ public class PatternAnalyzer {
         IO.println("==================================");
     }
 }
-
