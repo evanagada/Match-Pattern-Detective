@@ -37,18 +37,55 @@ The application uses locally stored data and Java's standard libraries. No exter
 
 ## 6. How It Works
 
-Match-Pattern-Detective uses a menu-driven interface that allows users to record matches, retrieve previous records, and analyze their performance.
+Match-Pattern-Detective follows a menu-driven workflow that allows squash players to record match information, examine previous performances, and identify recurring weaknesses using their recorded match data.
 
-The application follows this process:
+The application is divided into different components that work together to manage match records, process rally information, calculate performance statistics, and generate performance reports.
 
-1. **User Input:** The user selects an operation from the main menu.
-2. **Match and Rally Recording:** The user enters match details and records individual rally information.
-3. **Data Storage:** MatchFileManager manages saving and retrieving match information from the CSV file.
-4. **Statistical Analysis:** PerformanceAnalyzer calculates match and rally statistics, including wins, losses, percentages, and unforced errors.
-5. **Pattern Analysis:** PatternAnalyzer examines lost rallies by shot type and court area to identify potential weaknesses.
-6. **Performance Reporting:** PerformanceReport organizes the results into a combined performance summary.
+### Application Workflow
 
-The application provides the following main menu options:
+**1. Recording Match Information**
+
+When the application starts, the user is presented with a main menu containing six options. By selecting "Record a New Match", the user can enter the opponent's name, match date, and match result. The application then allows the user to record the individual rallies played during that match.
+
+For each rally, the user records relevant information such as the shot type, court area, rally outcome, and whether an unforced error occurred. This creates a structured record of the player's performance throughout the match.
+
+**2. Storing and Retrieving Match Data**
+
+The recorded information is organized using the Match and Rally classes. MatchFileManager handles the storage and retrieval of this information through a CSV file.
+
+When a match is recorded, its information and associated rally data are saved to the file. When the application is opened again, previously recorded matches can be loaded and accessed. This allows the user to maintain match records across multiple application sessions.
+
+**3. Calculating Performance Statistics**
+
+When the user selects "View Overall Statistics", PerformanceAnalyzer processes the recorded match data to calculate important performance measurements.
+
+These include:
+- Total matches played, won, and lost.
+- Match win percentage.
+- Total rallies won and lost.
+- Rally win percentage.
+- Total unforced errors.
+- Average unforced errors per match.
+
+These statistics provide an overview of the player's performance and help establish a numerical basis for evaluating match results.
+
+**4. Identifying Performance Patterns**
+
+The PatternAnalyzer class examines the recorded rally information to identify possible weaknesses in the player's performance.
+
+It groups rally outcomes according to shot type and court area, then calculates the percentage of rallies lost within each category. It also examines where unforced errors occur.
+
+For example, if a player repeatedly loses rallies after playing a particular shot, the analysis can highlight that shot as an area requiring further attention. Similarly, if a high proportion of lost rallies occur in a particular court area, this may indicate a weakness in that part of the court.
+
+**5. Generating Performance Reports**
+
+The PerformanceReport class brings the statistical results and pattern analysis together into a combined performance report.
+
+This allows the user to examine overall match statistics alongside more specific findings about shot types, court areas, and unforced errors. The report helps translate individual match records into information that can guide future training and performance improvement.
+
+### Main Menu Options
+
+The application provides six main operations:
 
 1. Record a New Match
 2. View Match History
@@ -56,6 +93,8 @@ The application provides the following main menu options:
 4. Analyze Performance Patterns
 5. Generate Performance Report
 6. Exit
+
+Each option provides access to a different part of the application's functionality, allowing users to record new information or examine previously stored performance data.
 
 ## 7. System Architecture
 
