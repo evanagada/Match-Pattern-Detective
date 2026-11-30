@@ -81,11 +81,11 @@ public class Main {
 
         // Enter match details
         IO.println("Enter opponent name:");
-        String opponent = IO.readln();
+        String opponent = IO.readln().trim();
 
         while (opponent.isBlank()) {
             IO.println("Invalid name. Please enter an opponent name:");
-            opponent = IO.readln();
+            opponent = IO.readln().trim();
         }
 
         // Validate match date
@@ -131,8 +131,6 @@ public class Main {
         Match match = new Match(opponent, matchDate, won);
         MatchFileManager fileManager = new MatchFileManager();
 
-        IO.println("\nMatch successfully recorded!");
-
         // Validate number of rallies
         IO.println("How many rallies would you like to record?");
         int numberOfRallies = 0;
@@ -172,6 +170,11 @@ public class Main {
                 shotType = IO.readln();
             }
 
+            shotType = shotType.toLowerCase();
+
+            shotType = shotType.substring(0, 1).toUpperCase()
+                    + shotType.substring(1);
+
             // Validate court area
             IO.println("Enter court area (Front Left, Front Right, Back Left, Back Right):");
             String courtArea = IO.readln();
@@ -183,6 +186,20 @@ public class Main {
 
                 IO.println("Invalid court area. Please enter Front Left, Front Right, Back Left, or Back Right:");
                 courtArea = IO.readln();
+            }
+
+            String[] areaWords = courtArea.toLowerCase().split(" ");
+
+            courtArea = "";
+
+            for (int j = 0; j < areaWords.length; j++) {
+
+                courtArea += areaWords[j].substring(0, 1).toUpperCase()
+                        + areaWords[j].substring(1);
+
+                if (j < areaWords.length - 1) {
+                    courtArea += " ";
+                }
             }
 
             // Validate rally outcome
@@ -243,6 +260,7 @@ public class Main {
 
         // Save match
         fileManager.saveMatch(match);
+        IO.println("\nMatch successfully recorded!");
 
         // Display match summary
         IO.println("\n================================");
