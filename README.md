@@ -14,54 +14,49 @@ The goal of Match-Pattern-Detective is to develop a Java-based application that 
 
 ## 4. Minimum Viable Product (MVP) Scope
 
-The initial version of the application will focus on the following core features:
+The completed MVP includes the following features:
 
-- **Match Recording:** Allow users to enter and store information about individual squash matches.
-- **Rally Recording:** Record individual rally outcomes and relevant match statistics.
-- **Data Storage:** Save match and rally information using CSV or text files.
-- **Data Retrieval:** Retrieve previously recorded match information for analysis.
-- **Statistical Analysis:** Calculate basic performance statistics from recorded matches.
-- **Pattern Identification:** Identify recurring mistakes and weaknesses using information collected across multiple matches.
-- **Performance Summaries:** Generate summaries that highlight important performance trends and areas requiring improvement.
+- **Match Recording:** Enter match information, including the opponent, date, and match result.
+- **Rally Recording:** Record individual rally outcomes, including shot types, court areas, and unforced errors.
+- **Data Storage:** Save match and rally information in a CSV file.
+- **Data Retrieval:** Access previously recorded matches and view their details.
+- **Statistical Analysis:** Calculate match results, rally win percentages, and unforced error statistics.
+- **Pattern Identification:** Analyze lost rallies by shot type and court area to identify potential weaknesses.
+- **Performance Reports:** Generate combined summaries of match statistics and performance patterns.
 
 ## 5. Technology Stack
 
-- **Programming Language:** Java, used as the primary language for developing the application.
-- **Libraries and Packages:** Java standard libraries, including `java.util` and `java.io`.
-- **Data Storage:** CSV or text files to store match details and rally outcomes.
-- **External Data Sources:** None. Match information will be entered manually.
-- **Development Environment:** Java development environment and GitHub for version control and project management.
+- **Programming Language:** Java.
+- **Libraries and Packages:** Java standard libraries, including java.util, java.io, and java.time, where used.
+- **Data Storage:** CSV file storage, with match records saved in data/matches.csv.
+- **External Data Sources:** None. Match and rally information is entered manually.
+- **Development Environment:** IntelliJ IDEA and Java Development Kit.
+- **Version Control:** Git and GitHub.
 
-The project will rely on Java's standard libraries and locally stored data. No external data sources are required for the MVP.
+The application uses locally stored data and Java's standard libraries. No external APIs or third-party libraries are required.
 
-## 6. Project Roadmap
+## 6. How It Works
 
-1. Set up the project structure: Create the Java project, organise the source files and establish the initial GitHub repository.
-2. Create the match data structure: Develop a class to store match information, including the opponent, date and match result.
-3. Create the rally data structure: Develop a class to record individual rally outcomes, including shot types, court locations, winning or losing outcomes and unforced errors.
-4. Implement match data entry: Allow users to create matches and enter the relevant match information through a menu-driven interface.
-5. Implement rally data entry: Allow users to record individual rallies and associate them with the corresponding match.
-6. Implement data storage and retrieval: Save match and rally records to CSV files and allow previously recorded information to be accessed.
-7. Calculate basic performance statistics: Calculate rallies won and lost, unforced error counts and overall performance percentages.
-8. Implement performance pattern analysis: Identify recurring weaknesses by analysing shot types, court locations and situations associated with lost rallies.
-9. Generate match performance summaries: Display organised statistical summaries highlighting the player's most frequent errors and areas requiring improvement.
-10. Integrate, test and finalise the MVP: Connect all features, test the program using sample match data, fix errors and complete the README.
+Match-Pattern-Detective uses a menu-driven interface that allows users to record matches, retrieve previous records, and analyze their performance.
 
-## 7. Future Development
+The application follows this process:
 
-Following the completion of the MVP, the project may be expanded through additional features identified in the Schedule quadrant of the Eisenhower Matrix.
+1. **User Input:** The user selects an operation from the main menu.
+2. **Match and Rally Recording:** The user enters match details and records individual rally information.
+3. **Data Storage:** MatchFileManager manages saving and retrieving match information from the CSV file.
+4. **Statistical Analysis:** PerformanceAnalyzer calculates match and rally statistics, including wins, losses, percentages, and unforced errors.
+5. **Pattern Analysis:** PatternAnalyzer examines lost rallies by shot type and court area to identify potential weaknesses.
+6. **Performance Reporting:** PerformanceReport organizes the results into a combined performance summary.
 
-The planned improvements are:
+The application provides the following main menu options:
 
-- **Multi-Match Performance Comparison:** Compare performance statistics across multiple matches to identify changes and recurring weaknesses.
-- **Performance Visualization:** Generate visual graphs showing performance trends and recurring weaknesses.
-- **Personalized Training Recommendations:** Generate training recommendations based on weaknesses identified through performance analysis.
-- **Long-Term Progress Tracking:** Track improvement in specific weaknesses over time.
+1. Record a New Match
+2. View Match History
+3. View Overall Statistics
+4. Analyze Performance Patterns
+5. Generate Performance Report
+6. Exit
 
-## 8. Eisenhower Matrix
-
-![Eisenhower Matrix](<docs/Eisenhower Matrix - Evana Gada.png>)
-
-## 9. System Architecture
+## 7. System Architecture
 
 ![System Architecture](docs/Architecture%20Diagram%20-%20Evana%20Gada.png)
