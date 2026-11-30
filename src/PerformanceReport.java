@@ -6,8 +6,7 @@ public class PerformanceReport {
     // Generate a complete performance report
     public void generateReport(ArrayList<Match> matches) {
 
-        IO.println("\n");
-        IO.println("==========================================");
+        IO.println("\n==========================================");
         IO.println("       MATCH PATTERN DETECTIVE");
         IO.println("          PERFORMANCE REPORT");
         IO.println("==========================================");
@@ -21,19 +20,13 @@ public class PerformanceReport {
 
             IO.println("\nTotal Matches Analyzed: " + matches.size());
 
-            IO.println("\n==========================================");
-            IO.println("          OVERALL STATISTICS");
-            IO.println("==========================================");
-
+            // Display overall performance statistics
             PerformanceAnalyzer performanceAnalyzer =
                     new PerformanceAnalyzer();
 
             performanceAnalyzer.displayOverallStatistics(matches);
 
-            IO.println("\n==========================================");
-            IO.println("          PATTERN ANALYSIS");
-            IO.println("==========================================");
-
+            // Display performance pattern analysis
             PatternAnalyzer patternAnalyzer =
                     new PatternAnalyzer();
 
