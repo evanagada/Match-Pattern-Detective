@@ -102,3 +102,128 @@ Each option provides access to a different part of the application's functionali
 ## 7. System Architecture
 
 ![System Architecture](docs/Architecture%20Diagram%20-%20Evana%20Gada.png)
+
+## 8. Setup and Running Instructions
+
+### Prerequisites
+
+Before running the application, make sure the following are installed:
+
+- **Java JDK:** JDK 27 or a compatible version required by the project.
+- **Git:** Required to clone the project repository.
+- **Terminal:** macOS Terminal, Windows Command Prompt, or another command-line interface.
+
+### Step 1: Clone the Repository
+
+Open a terminal and run:
+
+    git clone https://github.com/evanagada/Match-Pattern-Detective.git
+
+### Step 2: Navigate to the Project Directory
+
+    cd Match-Pattern-Detective
+
+### Step 3: Compile the Application
+
+    mkdir -p out
+    javac -d out src/*.java
+
+### Step 4: Run the Application
+
+    java -cp out Main
+
+Once the application starts, the main menu will appear in the terminal. Enter the number corresponding to the operation you want to perform.
+
+### Data Storage
+
+The application stores recorded match information in `data/matches.csv`. This file allows previously recorded matches to be retrieved when the application is run again. New match records are saved locally as the user records additional matches.
+
+## 9. Example Run
+
+The following example demonstrates how Match-Pattern-Detective processes a recorded squash match and generates performance findings.
+
+### Example Input
+
+The user records a match against Alex with the following information:
+
+| Attribute | Input |
+|---|---|
+| Opponent | Alex |
+| Match Date | 29-11-2026 |
+| Match Result | Won |
+
+The user then records five rallies:
+
+| Rally | Shot Type | Court Area | Outcome | Unforced Error |
+|---|---|---|---|---|
+| 1 | Drive | Back Left | Won | No |
+| 2 | Drop | Front Right | Lost | Yes |
+| 3 | Boast | Front Left | Won | No |
+| 4 | Drive | Back Left | Lost | Yes |
+| 5 | Volley | Back Right | Won | No |
+
+### Example Output
+
+After recording the match, the application calculates the following statistics:
+
+| Statistic | Result |
+|---|---:|
+| Matches Played | 1 |
+| Matches Won | 1 |
+| Matches Lost | 0 |
+| Match Win Percentage | 100% |
+| Total Rallies | 5 |
+| Rallies Won | 3 |
+| Rallies Lost | 2 |
+| Rally Win Percentage | 60% |
+| Unforced Errors | 2 |
+| Average Unforced Errors per Match | 2.00 |
+
+### Performance Pattern Findings
+
+The pattern analysis identifies the following results:
+
+- **Drop Shots:** 1 rally recorded, with a 100% loss rate.
+- **Front Right Court Area:** 1 rally recorded, with a 100% loss rate.
+- **Unforced Errors:** 2 errors recorded, occurring during a Drop shot and a Drive.
+
+These findings demonstrate how the application uses individual rally records to identify possible areas of weakness.
+
+Since the example contains only five rallies from one match, the results should be treated as preliminary indicators. Additional match data would provide a more reliable basis for identifying recurring performance patterns.
+
+## 10. Project Roadmap
+
+The following tasks were completed during the development of the Match-Pattern-Detective MVP:
+
+- [x] Establish the project concept and define the problem statement.
+- [x] Create the initial project structure and GitHub repository.
+- [x] Design and implement the Match class.
+- [x] Design and implement the Rally class.
+- [x] Develop the main menu and user navigation.
+- [x] Implement match and rally recording.
+- [x] Implement CSV-based data storage.
+- [x] Implement match history and individual match retrieval.
+- [x] Develop overall performance statistics.
+- [x] Implement performance pattern analysis by shot type and court area.
+- [x] Develop combined performance reports.
+- [x] Implement input validation.
+- [x] Test the application's main features and data persistence.
+- [x] Complete the MVP and video walkthrough.
+
+### Future Tasks
+
+- [ ] Implement comparisons across multiple matches.
+- [ ] Add graphical representations of performance trends.
+- [ ] Develop personalized training recommendations.
+- [ ] Introduce long-term performance tracking.
+
+## 12. Eisenhower Matrix
+
+![Eisenhower Matrix](<docs/Eisenhower Matrix - Evana Gada.png>)
+
+## 13. Demo
+
+The video walkthrough demonstrates the completed Match-Pattern-Detective application, including its main features, a live demonstration of the application, selected parts of the implementation, and potential future improvements.
+
+**Video Walkthrough:** https://drive.google.com/file/d/14V6lfgaPwCu6wBkJbYb2KfI30D6sUV5X/view?usp=sharing
+
