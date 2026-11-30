@@ -24,7 +24,11 @@ public class Main {
             IO.println("6. Exit");
 
             IO.println("\nEnter your choice:");
-            String choice = IO.readln();
+            String choice = IO.readln().trim();
+
+            while (choice.isEmpty()) {
+                choice = IO.readln().trim();
+            }
 
             if (choice.equals("1")) {
                 recordMatch();
@@ -398,7 +402,6 @@ public class Main {
                 displayMatchDetails(selectedMatch, formatter);
             }
         }
-
         IO.println("\n==================================");
         IO.println("       END OF MATCH HISTORY");
         IO.println("==================================");
