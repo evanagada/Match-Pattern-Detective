@@ -26,14 +26,17 @@ The completed MVP includes the following features:
 
 ## 5. Technology Stack
 
-- **Programming Language:** Java.
-- **Libraries and Packages:** Java standard libraries, including java.util, java.io, and java.time, where used.
-- **Data Storage:** CSV file storage, with match records saved in data/matches.csv.
-- **External Data Sources:** None. Match and rally information is entered manually.
-- **Development Environment:** IntelliJ IDEA and Java Development Kit.
-- **Version Control:** Git and GitHub.
+The project was developed using the following technologies and tools:
 
-The application uses locally stored data and Java's standard libraries. No external APIs or third-party libraries are required.
+- **Programming Language:** Java, using object-oriented programming to organize the application's functionality into separate classes.
+- **Java Libraries:** Standard Java libraries, including `java.util`, `java.io`, and `java.time`, for data structures, file handling, and date-related operations.
+- **Data Storage:** CSV file storage. Match and rally information is stored locally in `data/matches.csv`, allowing records to be retrieved across application sessions.
+- **Development Environment:** IntelliJ IDEA, used for writing, compiling, debugging, and testing the application.
+- **Java Development Kit:** JDK 27, used during development.
+- **Version Control:** Git, used to track changes throughout development, and GitHub, used to host the project repository.
+- **External Tools:** No external APIs or third-party data sources are used. Match and rally information is entered manually by the user.
+
+The application relies on Java's built-in functionality and locally stored CSV data, so no external database or API connection is required.
 
 ## 6. How It Works
 
