@@ -12,9 +12,9 @@ public class Main {
 
         while (running) {
 
-            IO.println("\n==================================");
+            IO.println("\n===============================");
             IO.println("     MATCH PATTERN DETECTIVE");
-            IO.println("==================================");
+            IO.println("===============================");
 
             IO.println("1. Record a New Match");
             IO.println("2. View Match History");
@@ -371,8 +371,16 @@ public class Main {
 
             while (selection < 0 || selection > savedMatches.size()) {
 
+                String input = IO.readln().trim();
+
+                // Ignore empty input
+                if (input.isEmpty()) {
+                    continue;
+                }
+
                 try {
-                    selection = Integer.parseInt(IO.readln());
+
+                    selection = Integer.parseInt(input);
 
                     if (selection < 0 || selection > savedMatches.size()) {
                         IO.println("Invalid selection. Please enter a valid match number:");
